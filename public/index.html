@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10141d">
+<meta name="description" content="CashStratum - Independent Bitcoin Cash SOLO Mining Pool.">
+<title>CashStratum | BCH SOLO Mining</title>
+
+<style>
+:root {
+  --bg: #10141d;
+  --panel: #191f2b;
+  --panel2: #202838;
+  --text: #edf2fa;
+  --muted: #9ba9bc;
+  --accent: #f4a623;
+  --green: #35c98a;
+  --border: #2b3545;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, Arial, sans-serif;
+  line-height: 1.6;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: #141a25;
+}
+.container {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+.logo span { color: var(--accent); }
+.status {
+  color: var(--green);
+  font-size: 13px;
+}
+.hero {
+  padding: 65px 0 45px;
+  text-align: center;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.1;
+  margin: 15px 0;
+}
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+.endpoint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 560px;
+  margin: 25px auto;
+  padding: 14px 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.endpoint code {
+  color: var(--accent);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+button, .button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #171717;
+}
+button:hover, .button:hover { filter: brightness(1.1); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 25px 0 45px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+.card .label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.card .value {
+  font-size: 27px;
+  font-weight: 800;
+  margin-top: 7px;
+}
+.accent { color: var(--accent); }
+.green { color: var(--green); }
+section { margin: 42px 0; }
+h2 {
+  font-size: 23px;
+  margin-bottom: 17px;
+}
+.muted { color: var(--muted); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.step {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.number {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 800;
+}
+pre, .codebox {
+  background: #0b0f16;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 15px;
+  color: #f4c56e;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lookup {
+  display: flex;
+  gap: 10px;
+}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+.note {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  padding: 13px 17px;
+  color: var(--muted);
+  border-radius: 5px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+a { color: var(--accent); }
+@media(max-width:700px) {
+  .grid, .steps { grid-template-columns: 1fr; }
+  .endpoint { align-items: stretch; flex-direction: column; }
+  .lookup { flex-direction: column; }
+  .hero { padding-top: 45px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo">Cash<span>Stratum</span></div>
+    <div class="status">● Independent BCH SOLO Pool</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <div class="eyebrow">Bitcoin Cash · SHA-256</div>
+    <h1>Mine your own block.</h1>
+    <p>
+      Independent Bitcoin Cash SOLO Mining Pool.
+      Connect your ASIC directly and mine for your own BCH reward.
+    </p>
+
+    <div class="endpoint">
+      <code id="stratum">stratum+tcp://bchpool.ddnsfree.com:3333</code>
+      <button onclick="copyStratum()">Copy Stratum</button>
+    </div>
+    <div class="muted" id="copyStatus">Stratum connection endpoint</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">Pool fee</div>
+      <div class="value accent">1%</div>
+    </div>
+    <div class="card">
+      <div class="label">Miner reward</div>
+      <div class="value green">99%</div>
+    </div>
+    <div class="card">
+      <div class="label">Mining mode</div>
+      <div class="value">SOLO</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Pool information</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="label">Pool status</div>
+        <div class="value">Operational*</div>
+        <p class="muted">Website status does not verify live mining connectivity.</p>
+      </div>
+      <div class="card">
+        <div class="label">Pool hashrate</div>
+        <div class="value">—</div>
+        <p class="muted">Live statistics not connected</p>
+      </div>
+      <div class="card">
+        <div class="label">Blocks found</div>
+        <div class="value">—</div>
+        <p class="muted">Live statistics not connected</p>
+      </div>
+    </div>
+    <div class="note">
+      Live pool statistics and block history will appear here when a public
+      statistics API is connected. No estimated or fabricated figures are shown.
+    </div>
+  </section>
+
+  <section>
+    <h2>How to connect your ASIC</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="number">01</div>
+        <h3>Configure URL</h3>
+        <p class="muted">Enter the CashStratum address in your ASIC mining configuration.</p>
+      </div>
+      <div class="step">
+        <div class="number">02</div>
+        <h3>Set your worker</h3>
+        <p class="muted">Use your BCH receiving address as the worker username.</p>
+      </div>
+      <div class="step">
+        <div class="number">03</div>
+        <h3>Start mining</h3>
+        <p class="muted">Save your configuration and check that your miner connects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ASIC configuration</h2>
+    <div class="card">
+      <p class="muted">Pool URL</p>
+      <pre>stratum+tcp://bchpool.ddnsfree.com:3333</pre>
+      <p class="muted">Worker</p>
+      <pre>YOUR_BCH_ADDRESS.worker1</pre>
+      <p class="muted">Password</p>
+      <pre>x</pre>
+      <p class="muted">Replace YOUR_BCH_ADDRESS with your own Bitcoin Cash receiving address.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check a BCH address</h2>
+    <p class="muted">Open your address in a public Bitcoin Cash block explorer.</p>
+    <div class="lookup">
+      <input id="address" type="text" placeholder="Enter your BCH address">
+      <button onclick="lookupAddress()">Search address</button>
+    </div>
+    <p class="muted" id="addressStatus"></p>
+  </section>
+
+  <section>
+    <h2>About CashStratum</h2>
+    <div class="card">
+      <p>
+        OKPool is an independent Bitcoin Cash SOLO mining pool.
+        Miners connect directly through the Stratum protocol and use their
+        own BCH address to receive the block reward if they find a block.
+      </p>
+      <p class="muted">
+        SOLO mining is a lottery: finding a block depends on your hashrate
+        relative to the Bitcoin Cash network hashrate and the time spent mining.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>CashStratum</strong> · Independent BCH SOLO Mining Pool<br>
+    Stratum: bchpool.ddnsfree.com:3333 · Fee: 1% · Miner reward: 99%
+  </div>
+</footer>
+
+<script>
+function copyStratum() {
+  const endpoint = document.getElementById("stratum").textContent;
+  navigator.clipboard.writeText(endpoint).then(() => {
+    document.getElementById("copyStatus").textContent = "Stratum address copied!";
+  }).catch(() => {
+    document.getElementById("copyStatus").textContent =
+      "Copy not available. Select the address manually.";
+  });
+}
+
+function lookupAddress() {
+  const input = document.getElementById("address");
+  const address = input.value.trim();
+  const status = document.getElementById("addressStatus");
+
+  const valid =
+    /^(bitcoincash:)?(q|p)[a-z0-9]{20,}$/i.test(address) ||
+    /^[13][a-km-zA-HJ-NP-Z1-9]{25,}$/.test(address);
+
+  if (!valid) {
+    status.textContent = "Please enter a valid-looking BCH address.";
+    return;
+  }
+
+  status.textContent = "Opening BCH block explorer...";
+  window.open(
+    "https://bchexplorer.cash/address/" + encodeURIComponent(address),
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+</script>
+</body>
+</html>
