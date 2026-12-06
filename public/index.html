@@ -238,20 +238,20 @@ a { color: var(--accent); }
     <h2>Pool information</h2>
     <div class="grid">
       <div class="card">
-        <div class="label">Pool status</div>
-        <div class="value">Operational*</div>
-        <p class="muted">Website status does not verify live mining connectivity.</p>
-      </div>
+  <div class="label">Pool status</div>
+  <div class="value green" id="poolStatus">Connecting...</div>
+  <p class="muted" id="lastUpdate">Waiting for API</p>
+</div>
       <div class="card">
-        <div class="label">Pool hashrate</div>
-        <div class="value">—</div>
-        <p class="muted">Live statistics not connected</p>
-      </div>
-      <div class="card">
-        <div class="label">Blocks found</div>
-        <div class="value">—</div>
-        <p class="muted">Live statistics not connected</p>
-      </div>
+  <div class="label">Pool hashrate</div>
+  <div class="value accent" id="poolHashrate">Loading...</div>
+  <p class="muted">Live pool hashrate</p>
+</div>
+<div class="card">
+  <div class="label">Active workers</div>
+  <div class="value" id="poolWorkers">—</div>
+  <p class="muted">Currently mining</p>
+</div>
     </div>
     <div class="note">
       Live pool statistics and block history will appear here when a public
@@ -359,6 +359,42 @@ function lookupAddress() {
     "noopener,noreferrer"
   );
 }
+  async function loadPoolStats() {
+  const status = document.getElementById("poolStatus");
+  const hashrate = document.getElementById("poolHashrate");
+  const workers = document.getElementById("poolWorkers");
+  const lastUpdate = document.getElementById("lastUpdate");
+
+  try {
+    const [statsResponse, usersResponse] = await Promise.all([
+      fetch("/api/stats", { cache: "no-store" }),
+      fetch("/api/users", { cache: "no-store" })
+    ]);
+
+    if (!statsResponse.ok || !usersResponse.ok) {
+      throw new Error("API unavailable");
+    }
+
+    const stats = await statsResponse.json();
+    const usersData = await usersResponse.json();
+
+    hashrate.textContent = stats.hashrate || "—";
+    workers.textContent = stats.workers ?? usersData.pool?.Workers ?? "—";
+
+    status.textContent = "API Connected";
+    lastUpdate.textContent =
+      "Updated: " + new Date().toLocaleTimeString();
+
+  } catch (error) {
+    status.textContent = "Unavailable";
+    hashrate.textContent = "—";
+    workers.textContent = "—";
+    lastUpdate.textContent = "Statistics unavailable";
+  }
+}
+
+loadPoolStats();
+setInterval(loadPoolStats, 15000);
 </script>
 </body>
 </html>
